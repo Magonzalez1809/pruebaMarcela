@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de contacto</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: bold; }
+    input { width: 100%; padding: .5rem; box-sizing: border-box; margin-top: .25rem; }
+    button { margin-top: 1.5rem; padding: .6rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Formulario de contacto</h1>
+  <form id="contacto">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="direccion">Dirección</label>
+    <input type="text" id="direccion" name="direccion" required>
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="telefono" pattern="[0-9+\-\s()]{7,15}" title="Ingrese un número de teléfono válido" required>
+
+    <button type="submit">Enviar</button>
+  </form>
+  <p id="resultado" role="status"></p>
+
+  <script>
+    document.getElementById('contacto').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const d = new FormData(e.target);
+      document.getElementById('resultado').textContent =
+        'Gracias, ' + d.get('nombre') + '. Datos recibidos.';
+    });
+  </script>
+</body>
+</html>
